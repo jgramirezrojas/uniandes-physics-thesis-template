@@ -21,3 +21,4 @@
 
 # Compiled PDF output (standard practice is to ignore, compile locally)
 *.pdf
+!figures/uniandes-logo.pdf
