@@ -72,7 +72,7 @@
       Ligatures=TeX
     ]
     \setmathfont{Garamond-Math.otf}[Scale=MatchUppercase]
-    \setmathfont{EB Garamond Italic}[range={it,latin,Latin}]
+    \setmathfont{EB Garamond Italic}[range={it/{latin,Latin}}]
   }{
     % Fallback to standard LaTeX fonts using OTF filenames (failsafe)
     \setmainfont{lmroman10-regular.otf}[
