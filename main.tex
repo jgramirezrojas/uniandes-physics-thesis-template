@@ -1,0 +1,111 @@
+%% main.tex
+%% Documento principal para la compilación de la tesis de Física (Uniandes).
+%% Compilar preferiblemente usando XeLaTeX (para fuentes vectoriales avanzadas).
+
+\documentclass[11pt,letterpaper,oneside]{uniandes-physics-thesis}
+
+% ----------------------------------------------------
+% Paquetes de Idioma e Interfaz
+% ----------------------------------------------------
+\usepackage[spanish,es-tabla]{babel} % Soporte para español, renombrando "Cuadro" por "Tabla"
+
+% ----------------------------------------------------
+% Paquetes Matemáticos y Científicos (Física)
+% ----------------------------------------------------
+\usepackage{amsmath}
+\usepackage{mathtools}
+\makeatletter
+\@ifpackageloaded{unicode-math}{}{
+  \usepackage{amssymb}
+}
+\makeatother
+\usepackage{physics}   % Notación útil de física (derivadas, bras/kets, etc.)
+\usepackage{siunitx}   % Formateo profesional de unidades físicas
+\usepackage{listings}  % Inclusión de código fuente
+
+% Configuración del paquete siunitx
+\sisetup{
+  output-decimal-marker = {.}, % Punto decimal
+  range-phrase = { a },        % Frase para rangos (ej. 1 a 5)
+  exponent-product = {\cdot}   % Multiplicación científica con punto
+}
+
+% Configuración por defecto de listings para código fuente
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  captionpos=b,
+  frame=tb,
+  keywordstyle=\color{UniandesNavy}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{teal}
+}
+
+% ----------------------------------------------------
+% Gestión Bibliográfica (BibLaTeX)
+% ----------------------------------------------------
+% Se recomienda usar biber como motor de bibliografía. 
+% La opción 'refsection=chapter' permite crear bibliografías independientes por capítulo 
+% (esencial para el "Modo Papers" / Híbrido).
+\usepackage[
+    backend=bibtex,
+    style=numeric-comp, % Formato numérico comprimido (tipo Physical Review)
+    sorting=none,       % Citaciones en orden de aparición
+    refsection=chapter  % Habilita bibliografía por capítulo
+]{biblatex}
+
+% Archivo de referencias
+\addbibresource{references.bib}
+
+% ----------------------------------------------------
+% Carga de Metadatos del Documento
+% ----------------------------------------------------
+\input{metadata}
+
+% ====================================================
+% Cuerpo del Documento
+% ====================================================
+\begin{document}
+
+% Secciones Preliminares (Páginas numeradas en romano minúscula)
+\frontmatter
+
+\include{frontmatter/titlepage}      % Portadas oficial en español e inglés
+\include{frontmatter/dedication}     % Dedicatoria (Opcional)
+\include{frontmatter/acknowledgements} % Agradecimientos (Opcional)
+
+% Nota: La sección de contribuciones es obligatoria si su tesis incluye papers (Modo Papers / Híbrido).
+% Descomente la siguiente línea si es su caso:
+\include{frontmatter/contributions}
+
+\include{frontmatter/abstract_es}    % Resumen en Español (Obligatorio)
+\include{frontmatter/abstract_en}    % Abstract en Inglés (Obligatorio)
+
+% Índices generales
+\cleardoublepage
+\tableofcontents
+
+\cleardoublepage
+\listoffigures
+
+\cleardoublepage
+\listoftables
+
+% Cuerpo Principal (Páginas numeradas en arábigo a partir de 1)
+\mainmatter
+
+% Inclusión de los Capítulos
+\include{chapters/chapter1_intro}     % Introducción y guía de uso
+\include{chapters/chapter2_paper}     % Demostración de capítulo tipo paper
+\include{chapters/chapter3_physics}   % Demostración de ecuaciones y unidades de física
+
+% Apéndices
+\appendix
+\include{appendices/appendixA}        % Apéndice de ejemplo
+
+% Bibliografía Global (Opcional)
+% Si usa bibliografías por capítulo, no es estrictamente necesaria una bibliografía global,
+% pero puede imprimir referencias globales aquí si tiene citas fuera de los capítulos-papers.
+% \printbibliography[heading=bibintoc, title={Referencias Generales}]
+
+\end{document}

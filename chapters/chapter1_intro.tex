@@ -1,0 +1,117 @@
+%% chapters/chapter1_intro.tex
+%% Chapter 1: Detailed Introduction and Template Guide
+
+\chapter{Introducción y Guía Detallada de la Plantilla}
+\label{ch:intro}
+
+\section{Introducción y Filosofía de Diseño}
+Esta plantilla de LaTeX ha sido desarrollada específicamente para los estudiantes del Departamento de Física de la Universidad de los Andes (Uniandes). Su diseño visual y estructural está fuertemente inspirado en la célebre plantilla \textit{Dissertate} (originalmente creada por Jordan Suchow para universidades de la Ivy League estadounidense como Harvard y Princeton). 
+
+La filosofía detrás de esta plantilla es la \textbf{legibilidad premium y la elegancia académica}. A diferencia del formato por defecto de LaTeX (que a menudo resulta rígido y visualmente monótono), esta plantilla incorpora:
+\begin{itemize}
+    \item \textbf{Tipografía clásica de alta calidad:} Utiliza la familia \textit{Garamond} (vía \textit{EB Garamond} en XeLaTeX/LuaLaTeX) o \textit{Palatino} como fallback en pdfLaTeX, ambas reconocidas en la literatura científica y la impresión de libros por su alta legibilidad.
+    \item \textbf{Diseño de página espacioso:} Cuenta con márgenes generosos que facilitan una lectura descansada y permiten acomodar ecuaciones largas o figuras flotantes sin saturar el espacio visual.
+    \item \textbf{Encabezados minimalistas:} El estilo de los títulos de los capítulos y secciones ha sido estilizado para ser sobrio pero distinguible, eliminando líneas divisorias innecesarias para un acabado más limpio.
+\end{itemize}
+
+---
+
+\section{Configuración de Metadatos (\texttt{metadata.tex})}
+Para evitar que tengas que editar los archivos internos de maquetación de la portada o las páginas de preliminares, toda la información de la tesis se almacena en el archivo raíz \texttt{metadata.tex}. Este archivo contiene las siguientes macros de configuración:
+
+\begin{enumerate}
+    \item \texttt{\textbackslash thesistitle\{...\}}: Define el título de la tesis. Se propaga automáticamente a la portada en español, la portada en inglés y los metadatos del PDF generado.
+    \item \texttt{\textbackslash thesisauthor\{...\}}: Nombre del estudiante.
+    \item \texttt{\textbackslash degree\{...\}}: Grado académico al que se aspira (por defecto: \textit{Doctor en Ciencias -- Física} o \textit{Magíster en Física}).
+    \item \texttt{\textbackslash degreedepartment\{...\}}: Departamento académico (por defecto: \textit{Departamento de Física}).
+    \item \texttt{\textbackslash degreefaculty\{...\}}: Facultad académica (por defecto: \textit{Facultad de Ciencias}).
+    \item \texttt{\textbackslash thesisyear\{...\}}: Año de sustentación.
+    \item \texttt{\textbackslash advisor\{...\}}: Nombre del Director de tesis.
+    \item \texttt{\textbackslash coadvisor\{...\}}: Nombre del Co-director de tesis (si no aplica, se puede dejar vacío como \texttt{\textbackslash coadvisor\{\}} y la portada omitirá esta línea automáticamente).
+\end{enumerate}
+
+\vspace{1em}
+\noindent\textbf{Nota sobre los Accesores Públicos de Metadatos:} En LaTeX, las macros que contienen el carácter \texttt{@} (como \texttt{\textbackslash @thesistitle}) son privadas y no pueden ser leídas directamente en los archivos del cuerpo de la tesis sin usar \texttt{\textbackslash makeatletter}. Para evitar esto, la clase define accesores públicos limpios que puedes usar en cualquier lugar: \texttt{\textbackslash printtitle}, \texttt{\textbackslash printauthor}, \texttt{\textbackslash printadvisor}, \texttt{\textbackslash printcoadvisor}, \texttt{\textbackslash printdegree}, \texttt{\textbackslash printdepartment}, \texttt{\textbackslash printfaculty} y \texttt{\textbackslash printyear}.
+
+---
+
+\section{Estructura para los Tres Modos de Tesis}
+La normativa del Departamento de Física de Uniandes reconoce diferentes modalidades para estructurar el documento escrito. Esta plantilla da soporte nativo a las tres principales mediante una arquitectura flexible:
+
+\subsection{Modo Tradicional}
+Es el formato clásico de monografía de investigación. Los capítulos se estructuran utilizando el comando estándar de LaTeX:
+\begin{verbatim}
+    \chapter{Título del Capítulo}
+\end{verbatim}
+El texto fluye de manera continua y la bibliografía se puede imprimir de forma global al final de la tesis.
+
+\subsection{Modo Artículos (Papers)}
+Diseñado para estudiantes que sustentan su tesis basándose en artículos científicos publicados o enviados a revistas indexadas. En este modo, cada capítulo corresponde a un paper. La plantilla proporciona un conjunto de comandos para dar formato a la cabecera del artículo:
+
+\begin{itemize}
+    \item \texttt{\textbackslash paperchapter[Título TOC]\{Título Largo\}}: Crea un capítulo de tesis pero ajusta los espaciados y desactiva estilos estándar para acomodar los metadatos del paper. El primer argumento opcional se utiliza para acortar el título en la Tabla de Contenido y los encabezados de página.
+    \item \texttt{\textbackslash paperauthors\{Autores\}}: Lista de los coautores del paper (ej. \textit{Gabriel Ramírez, coautores y Director}).
+    \item \texttt{\textbackslash paperjournal\{Journal\}}: Detalla el estado de la publicación (ej. \textit{Publicado en Physical Review Letters 123, 456789 (2025)}).
+    \item Entorno \texttt{paperabstract}: Encapsula el abstract del artículo con formato itálica y márgenes estrechos.
+\end{itemize}
+
+Además, en este modo se requiere incluir el archivo \path{frontmatter/contributions.tex}, donde el estudiante declara detalladamente su contribución intelectual y técnica en cada uno de los artículos incluidos.
+\subsection{Modo Híbrido}
+Permite combinar capítulos de redacción tradicional (por ejemplo, un capítulo extenso de revisión de la literatura o marco teórico) con capítulos estructurados como artículos científicos. Dado que la clase unifica el comportamiento de ambos comandos, los números de página, índices y numeración de figuras son completamente consistentes.
+
+---
+
+\section{Herramientas para Física y Matemáticas}
+La plantilla tiene preinstalados y configurados los paquetes matemáticos y científicos más demandados en la disciplina.
+
+\subsection{El Paquete \texttt{physics}}
+El paquete \texttt{physics} simplifica drásticamente la escritura de ecuaciones de física cuántica y cálculo multivariable. Proporciona macros rápidas y legibles:
+\begin{itemize}
+    \item \textbf{Derivadas parciales y totales:} \texttt{\textbackslash pdv\{y\}\{x\}} produce $\pdv{y}{x}$, y \texttt{\textbackslash pdv[2]\{\textbackslash Psi\}\{t\}} produce $\pdv[2]{\Psi}{t}$.
+    \item \textbf{Mecánica Cuántica (Bra-Ket):}
+        \begin{itemize}
+            \item \texttt{\textbackslash ket\{\textbackslash Psi\}} $\rightarrow \ket{\Psi}$
+            \item \texttt{\textbackslash bra\{\textbackslash phi\}} $\rightarrow \bra{\phi}$
+            \item \texttt{\textbackslash braket\{\textbackslash phi\}\{\textbackslash Psi\}} $\rightarrow \braket{\phi}{\Psi}$
+            \item \texttt{\textbackslash matrixel\{\textbackslash phi\}\{\textbackslash hat\{H\}\}\{\textbackslash Psi\}} $\rightarrow \matrixel{\phi}{\hat{H}}{\Psi}$
+        \end{itemize}
+    \item \textbf{Vectores y Operadores:} Operadores como la divergencia (\texttt{\textbackslash div}) y el rotacional (\texttt{\textbackslash grad \textbackslash times}) están optimizados.
+\end{itemize}
+
+\subsection{El Paquete \texttt{siunitx}}
+Es indispensable para reportar datos experimentales y simulaciones. Evita el error común de escribir unidades en itálica (como si fuesen variables algebraicas) y controla el espaciado según las normas de la IUPAP:
+\begin{itemize}
+    \item Escribir unidades sueltas: \texttt{\textbackslash unit\{\textbackslash meter\textbackslash per\textbackslash second\}} $\rightarrow \unit{\meter\per\second}$.
+    \item Cantidades con unidades: \texttt{\textbackslash SI\{6.626e-34\}\{\textbackslash joule\textbackslash second\}} $\rightarrow \SI{6.626e-34}{\joule\second}$.
+    \item Rangos numéricos: \texttt{\textbackslash SIrange\{1.2\}\{4.5\}\{\textbackslash milli\textbackslash ampere\}} $\rightarrow \SIrange{1.2}{4.5}{\milli\ampere}$.
+\end{itemize}
+
+\subsection{Tablas Científicas con \texttt{booktabs}}
+El diseño elegante prohíbe el uso de líneas verticales y dobles líneas horizontales. En su lugar, se utilizan líneas horizontales limpias de tres grosores:
+\begin{itemize}
+    \item \texttt{\textbackslash toprule}: Línea superior gruesa para la cabecera.
+    \item \texttt{\textbackslash midrule}: Línea intermedia delgada para separar las cabeceras de los datos.
+    \item \texttt{\textbackslash bottomrule}: Línea inferior de cierre.
+\end{itemize}
+Para el alineamiento numérico de los datos en las columnas de física, se recomienda usar el especificador de columna \texttt{S} de \texttt{siunitx}, que alinea los números respecto al punto decimal.
+
+---
+
+\section{Gestión y Compilación de Bibliografía}
+Para dar soporte a las tesis que incluyen papers, la plantilla utiliza \textbf{BibLaTeX} con el backend \textbf{BibTeX} y la opción \texttt{refsection=chapter}. 
+
+\subsection{¿Cómo funciona la bibliografía por capítulos?}
+Cuando la opción \texttt{refsection=chapter} está activa:
+\begin{enumerate}
+    \item Cada capítulo se comporta como un compartimento bibliográfico independiente.
+    \item Al citar un artículo dentro del Capítulo 2 usando \texttt{\textbackslash cite\{...\}}, la cita queda registrada únicamente para la bibliografía de ese capítulo.
+    \item Al final de cada capítulo, se coloca el comando \texttt{\textbackslash printbibliography} con la opción \texttt{heading=subbibliography} para imprimir las referencias citadas exclusivamente en ese capítulo.
+    \item Si hay un capítulo tradicional (como la Introducción) donde no se desea una sección de bibliografía independiente, simplemente se omite el comando \texttt{\textbackslash printbibliography} al final del archivo de ese capítulo.
+\end{enumerate}
+
+\subsection{Compilación Automática}
+Debido a que la bibliografía está segmentada por capítulos, la compilación manual tradicional requiere ejecutar BibTeX para cada sección generada. Por esta razón, la plantilla incluye un \textbf{Makefile} que automatiza la ejecución. Al ejecutar:
+\begin{verbatim}
+    make
+\end{verbatim}
+el comando llama a \texttt{latexmk}, el cual detecta los subarchivos auxiliares de referencias (ej. \texttt{main1-blx.aux}, \texttt{main2-blx.aux}) y ejecuta BibTeX de forma recursiva sobre todos ellos hasta que no queden referencias o citas sin resolver, produciendo el PDF listo para entrega en una sola pasada.

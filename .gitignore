@@ -1,0 +1,23 @@
+# LaTeX Auxiliary Files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.run.xml
+*.bcf
+*-blx.bib
+*.xdv
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.pdfsync
+
+# Temporary folders
+.DS_Store
+
+# Compiled PDF output (standard practice is to ignore, compile locally)
+*.pdf

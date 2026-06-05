@@ -1,0 +1,85 @@
+%% chapters/chapter3_physics.tex
+%% Chapter 3: Physics Formatting Examples
+
+\chapter{Formato de Ecuaciones, Unidades y Tablas en Física}
+\label{ch:physics_formatting}
+
+\section{Ecuaciones Matemáticas en Física}
+En la física teórica y experimental es de suma importancia escribir ecuaciones alineadas de forma rigurosa y clara. A continuación se muestran algunos de los entornos matemáticos más comunes proporcionados por los paquetes \texttt{amsmath} y \texttt{mathtools}.
+
+\subsection{Ecuaciones Alineadas y Sistemas}
+Para ecuaciones extensas que requieren varios pasos algebraicos, el entorno \texttt{align} es el ideal:
+\begin{align}
+    \nabla \cdot \mathbf{E} &= \frac{\rho}{\epsilon_0} \label{eq:gauss} \\
+    \nabla \cdot \mathbf{B} &= 0 \label{eq:gauss_mag} \\
+    \nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t} \label{eq:faraday} \\
+    \nabla \times \mathbf{B} &= \mu_0 \mathbf{J} + \mu_0\epsilon_0\frac{\partial \mathbf{E}}{\partial t} \label{eq:ampere}
+\end{align}
+Las ecuaciones~\eqref{eq:gauss}-\eqref{eq:ampere} representan las famosas ecuaciones de Maxwell en el vacío.
+
+También podemos utilizar el paquete \texttt{physics} para escribir cómodamente derivadas parciales o bra-kets de mecánica cuántica. Por ejemplo, la ecuación de Schrödinger dependiente del tiempo:
+\begin{equation}
+    i\hbar \pdv{\Psi}{t} = \hat{H} \ket{\Psi}
+\end{equation}
+donde $\ket{\Psi}$ representa el vector de estado cuántico y $\pdv{\Psi}{t}$ es la derivada parcial respecto al tiempo.
+
+\section{Uso de Unidades Físicas}
+El paquete \texttt{siunitx} es fundamental para formatear de forma correcta los valores numéricos y sus unidades, garantizando el espacio adecuado entre el número y la unidad, y usando el estilo romano correspondiente según las normas del Sistema Internacional (SI).
+
+A continuación se presentan algunos ejemplos:
+\begin{itemize}
+    \item Una constante de acoplamiento de $\SI{3.14e-5}{\meter\per\second}$.
+    \item La constante de Planck reducida $\hbar \approx \SI{1.054571817e-34}{\joule\second}$.
+    \item La temperatura del laboratorio fue mantenida a $\SI{298.15}{\kelvin}$ ($\SI{25.0}{\celsius}$).
+    \item Corrientes medidas en el rango de $\SI{1.2}{\micro\ampere}$ a $\SI{4.5}{\milli\ampere}$.
+\end{itemize}
+
+\section{Tablas Científicas Profesionales}
+Las líneas verticales en las tablas están prohibidas en publicaciones científicas serias. En su lugar, se utilizan los comandos de grosor variable de \texttt{booktabs} (\texttt{\textbackslash toprule}, \texttt{\textbackslash midrule}, \texttt{\textbackslash bottomrule}) y el alineamiento numérico de \texttt{siunitx} (columna tipo \texttt{S}).
+
+La Tabla~\ref{tab:physics_constants} ilustra este diseño limpio y elegante.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Constantes físicas fundamentales medidas en el experimento.}
+    \label{tab:physics_constants}
+    \begin{tabular}{l S[table-format=1.9e-2] l}
+        \toprule
+        \textbf{Constante} & {\textbf{Valor Medido}} & \textbf{Unidad} \\
+        \midrule
+        Velocidad de la luz ($c$) & 2.99792458e8 & \si{\meter\per\second} \\
+        Carga elemental ($e$) & 1.60217663e-19 & \si{\coulomb} \\
+        Masa del electrón ($m_e$) & 9.10938370e-31 & \si{\kilogram} \\
+        Constante de Boltzmann ($k_B$) & 1.380649e-23 & \si{\joule\per\kelvin} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Inclusión de Figuras y Gráficos}
+La Figura~\ref{fig:example_logo} muestra cómo centrar e incluir una imagen vectorial en la tesis, utilizando la etiqueta de referencia cruzada.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.4\textwidth]{figures/uniandes-logo.pdf}
+    \caption{Ejemplo de inclusión de figura vectorial (Logotipo de la Universidad de los Andes).}
+    \label{fig:example_logo}
+\end{figure}
+
+\section{Código de Programación (Física Computacional)}
+Para los estudiantes que desarrollan métodos computacionales, el paquete \texttt{listings} permite incrustar código de forma elegante:
+
+\begin{lstlisting}[language=Python, caption={Código en Python para calcular el Hamiltoniano.}, label={lst:python_example}, frame=single, basicstyle=\ttfamily\small]
+import numpy as np
+
+def create_hamiltonian(size, t):
+    # Crear matriz de ceros para el Hamiltoniano tight-binding
+    H = np.zeros((size, size))
+    for i in range(size - 1):
+        H[i, i+1] = -t
+        H[i+1, i] = -t
+    # Condiciones de frontera periodicas
+    H[0, size-1] = -t
+    H[size-1, 0] = -t
+    return H
+\end{lstlisting}
+El fragmento de código~\ref{lst:python_example} calcula el Hamiltoniano para un anillo tight-binding de física del estado sólido.

@@ -1,0 +1,86 @@
+%% frontmatter/titlepage.tex
+%% Cover pages for the thesis. Includes a Spanish page (official) and an English page (optional but recommended).
+
+\begin{titlepage}
+    \singlespacing
+    \centering
+    
+    % Logo Uniandes
+    \includegraphics[width=0.45\textwidth]{figures/uniandes-logo.pdf}
+    \vspace{2.5cm}
+    
+    % Title
+    {\Huge\bfseries\sffamily\color{UniandesCharcoal} \printtitle \par}
+    \vspace{2cm}
+    
+    % Author
+    {\Large\sffamily \printauthor \par}
+    \vspace{2cm}
+    
+    % Degree requirement text
+    {\large\itshape Tesis presentada como requisito parcial para optar al título de:\par}
+    {\large\bfseries\sffamily \printdegree \par}
+    \vspace{1.5cm}
+    
+    % Advisors
+    {\large
+    \begin{tabular}{rl}
+        \textbf{Director:} & \printadvisor \\
+        \ifx\printcoadvisor\empty\else
+        \textbf{Co-director:} & \printcoadvisor \\
+        \fi
+    \end{tabular}
+    \par}
+    
+    \vfill
+    
+    % Institutional metadata
+    {\large\sffamily
+    Universidad de los Andes \\
+    \printfaculty \\
+    \printdepartment \\
+    Bogotá D.C., Colombia \\
+    \printyear
+    \par}
+    
+\end{titlepage}
+
+% --- Second Title Page in English (Optional but highly recommended) ---
+\begin{titlepage}
+    \singlespacing
+    \centering
+    
+    \includegraphics[width=0.45\textwidth]{figures/uniandes-logo.pdf}
+    \vspace{2.5cm}
+    
+    % English Title
+    {\Huge\bfseries\sffamily\color{UniandesCharcoal} \printtitle \par}
+    \vspace{2.5cm}
+    
+    {\Large\sffamily \printauthor \par}
+    \vspace{2.5cm}
+    
+    {\large\itshape A thesis submitted in partial fulfillment of the requirements for the degree of:\par}
+    {\large\bfseries\sffamily Doctor of Philosophy in Physics \par} % Change if Master's
+    \vspace{1.5cm}
+    
+    {\large
+    \begin{tabular}{rl}
+        \textbf{Advisor:} & \printadvisor \\
+        \ifx\printcoadvisor\empty\else
+        \textbf{Co-advisor:} & \printcoadvisor \\
+        \fi
+    \end{tabular}
+    \par}
+    
+    \vfill
+    
+    {\large\sffamily
+    Universidad de los Andes \\
+    Faculty of Sciences \\
+    Department of Physics \\
+    Bogotá D.C., Colombia \\
+    \printyear
+    \par}
+    
+\end{titlepage}

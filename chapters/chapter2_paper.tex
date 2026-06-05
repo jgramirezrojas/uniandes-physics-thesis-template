@@ -1,0 +1,37 @@
+%% chapters/chapter2_paper.tex
+%% Chapter 2: Demo of Paper Mode
+
+\paperchapter[Demostración de Modo Paper]%
+  {Efectos Cuánticos de Coherencia en Redes Ópticas Unidimensionales Frustradas}% Title
+  {Gabriel Ramírez y Advisor Name}% Authors
+  {Publicado en: Physical Review Letters 123, 456789 (2025)}% Journal / Publication Details
+\label{ch:paper_demo}
+
+\begin{paperabstract}
+Este capítulo demuestra el uso del "Modo Paper" de la plantilla. Aquí se simula la estructura de un artículo publicado. El abstract está formateado con márgenes estrechos y tipografía itálica para diferenciarlo del cuerpo principal del texto. En este artículo, investigamos teórica y numéricamente los efectos de la coherencia cuántica en el transporte de átomos ultrafríos dentro de redes ópticas unidimensionales frustradas...
+\end{paperabstract}
+
+\section{Introducción del Artículo}
+Cuando se escribe en modo papers o híbrido, el contenido del artículo comienza directamente después del abstract del paper. El estudiante puede conservar exactamente las mismas secciones de su manuscrito original.
+
+Por ejemplo, aquí se discute el modelo Hamiltoniano del sistema y se citan trabajos relevantes de la literatura clásica en física cuántica~\cite{dirac1930principles,feynman1965feynman}.
+
+\section{Modelo Físico y Resultados}
+Para simular el estilo de journal, a veces los estudiantes prefieren escribir partes del texto en dos columnas. Esta clase permite realizar esto de forma sumamente sencilla utilizando el entorno \texttt{multicols} del paquete homónimo. A continuación se presenta una sección simulada a dos columnas:
+
+\begin{multicols}{2}
+    La dinámica cuántica en redes ópticas frustradas exhibe fenómenos fascinantes debidos a la interferencia destructiva. Consideramos el Hamiltoniano de Bose-Hubbard modificado con acoplamiento de vecinos a segundos términos:
+    \begin{equation}
+        H = -t \sum_{\langle i,j \rangle} c_i^\dagger c_j + \frac{U}{2} \sum_i n_i (n_i - 1)
+        \label{eq:bose_hubbard}
+    \end{equation}
+    donde $t$ es la amplitud de salto, $c_i^\dagger$ ($c_i$) son los operadores de creación (aniquilación) de bosones en el sitio $i$, y $U$ representa la energía de interacción local. 
+    
+    Nuestros resultados numéricos indican que para valores críticos del flujo efectivo del campo de calibración artificial, el sistema entra en un estado de localización fuerte, similar a la localización de Anderson pero inducida por geometría.
+\end{multicols}
+
+\section{Conclusiones del Artículo}
+Hemos demostrado que las redes frustradas son plataformas ideales para estudiar transiciones de fase cuánticas complejas. Este trabajo abre camino al desarrollo de dispositivos optoelectrónicos basados en coherencia a nivel mesoscópico~\cite{einstein1935can}.
+
+% --- Per-chapter bibliography ---
+\printbibliography[heading=subbibliography, title={Referencias del Capítulo \thechapter}]

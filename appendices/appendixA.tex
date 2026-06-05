@@ -1,0 +1,20 @@
+%% appendices/appendixA.tex
+%% Appendix A: Calculations Details
+
+\chapter{Cálculos y Derivaciones Detalladas}
+\label{app:derivations}
+
+\section{Derivación del Hamiltoniano Efectivo}
+En este apéndice se detalla la derivación de la ecuación de acoplamiento efectiva utilizada en el Capítulo 2 de la tesis. Partiendo de la formulación general del operador de proyección de Feshbach:
+
+\begin{equation}
+    H_{\text{eff}}(E) = P H P + P H Q \frac{1}{E - Q H Q} Q H P
+\end{equation}
+
+donde $P$ y $Q$ son los operadores de proyección del espacio activo y del espacio complementario, respectivamente. Si la diferencia de energía es muy grande, podemos expandir en serie de Taylor de primer orden el término resonante:
+
+\begin{equation}
+    \frac{1}{E - Q H Q} \approx -\frac{1}{Q H Q} - \frac{E}{(Q H Q)^2} + \dots
+\end{equation}
+
+Sustituyendo esta expansión obtenemos los términos de acoplamiento renormalizados de segundo orden descritos en el modelo teórico de la sección cuántica.
